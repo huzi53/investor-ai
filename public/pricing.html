@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="theme-color" content="#2b1518">
+<meta name="robots" content="noindex">
+<title>Pricing · Investor AI (working title)</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-top cover"><a class="brand" href="/">Investor AI</a><span class="demo-tag">Working demo</span><a class="back" href="/">Back to chat</a></div>
+  <h1>Pricing</h1>
+  <p class="lead">Ask a question and AI answers it from the company's own published filings: US-listed companies, plus Maybank, Public Bank, CIMB, Tenaga and Petronas Chemicals (key figures only). Key figures link to the filing or report they came from. Changes against the year before are our own calculation. The checkout below is a demo: nobody is charged.</p>
+  <div class="plans">
+    <section class="plan">
+      <h2>First company</h2>
+      <p class="price">Free</p>
+      <ul><li>The first company you ask about, and comparisons that include it</li><li>Up to 10 questions</li><li>Numbers and links from official filings</li></ul>
+      <a class="btn" id="free-chat" href="/">Start a free chat</a>
+    </section>
+    <section class="plan main-plan">
+      <h2>5 companies</h2>
+      <p class="price">USD 5 <small>one payment</small></p>
+      <ul><li>5 companies of your choice</li><li>Up to 15 questions each (a comparison uses one for every company in it)</li><li>Lasts 30 days</li></ul>
+      <p class="notice" id="plan-state" role="status" hidden></p>
+      <button type="button" class="btn main" id="buy" aria-haspopup="dialog">Get 5 companies (demo)</button>
+      <a class="btn main" id="plan-chat" href="/" hidden>Ask a question</a>
+      <button type="button" class="btn" id="plan-end" hidden>End demo plan</button>
+    </section>
+  </div>
+  <footer class="legal" style="padding:24px 0 0;max-width:none">
+    <p><strong>Investor AI (working title)</strong> is an information service. It summarises and quotes companies' public filings and shows the source for each answer. It does not tell you to buy, sell or hold any security, and it does not consider your personal finances or goals. It is not licensed by the Securities Commission Malaysia and is not a registered investment adviser in the United States. AI answers can be wrong: check the original filing, and speak to a licensed adviser before you invest. We are not paid by the companies we cover.</p>
+    <p>Not affiliated with or endorsed by the companies shown, the SEC, Bursa Malaysia or Google.</p>
+    <p><strong>Privacy:</strong> To write an answer, we send your question, the company names and up to 4 earlier messages from the chat to Anthropic, a US AI company. We look up US filings from our server, so the SEC does not see you or your question. If you tap a filing link, you go to the SEC's or the company's own website, which can see your visit. Your chats are saved in this browser, and a cookie remembers which companies you asked about and counts your questions for 30 days after your last question. Deleting chats does not clear it; clearing this site's data in your browser does. Please do not type personal or financial details. You can delete your chats at the bottom of the chat page.</p>
+  </footer>
+</div>
+<dialog class="dialog" closedby="any" id="checkout" aria-labelledby="checkout-title">
+  <span class="pill">Demo</span>
+  <div id="order">
+    <h2 id="checkout-title">Demo checkout</h2>
+    <table class="facts"><tbody>
+      <tr><th>Companies</th><td>5</td></tr>
+      <tr><th>Questions</th><td>15 each</td></tr>
+      <tr><th>Lasts</th><td>30 days</td></tr>
+      <tr><th>Total</th><td><strong>USD 5</strong></td></tr>
+    </tbody></table>
+    <p>This is a sample order. No card is asked for and nothing is charged.</p>
+    <p class="notice error" id="pay-error" role="alert" hidden></p>
+    <button type="button" class="btn main" id="pay">Pay USD 5 (demo)</button>
+    <button type="button" class="btn" data-close>Cancel</button>
+  </div>
+  <div id="paid" hidden>
+    <h2 tabindex="-1" id="paid-title">Demo order complete. Nothing was charged.</h2>
+    <p id="paid-text"></p>
+    <a class="btn main" href="/">Ask a question</a>
+    <button type="button" class="btn" data-close>Close</button>
+  </div>
+</dialog>
+<script type="module" src="/pricing.js"></script>
+</body>
+</html>

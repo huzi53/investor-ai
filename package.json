@@ -1,0 +1,17 @@
+{
+  "name": "investor-ai",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler pages dev --port 8790",
+    "test": "node test/selftest.mjs",
+    "checks": "node test/checks.mjs",
+    "secrets": "node test/secrets.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.4.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

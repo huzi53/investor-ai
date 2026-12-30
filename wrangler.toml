@@ -1,0 +1,11 @@
+name = "investor-ai"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# The daily limit on AI answers (lib/budget.js). The id is a placeholder until the real database is made on launch day:
+# publishing with it fails, which is safer than publishing without a limit.
+[[d1_databases]]
+binding = "DB"
+database_name = "investor-ai"
+database_id = "00000000-0000-0000-0000-000000000000"

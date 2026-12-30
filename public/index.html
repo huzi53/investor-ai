@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="theme-color" content="#2b1518">
+<meta name="robots" content="noindex">
+<title>Investor AI (working title)</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side" aria-label="Chats">
+    <div class="side-top">
+      <a class="brand" href="/">Investor AI</a>
+      <button class="icon-btn only-mobile" id="close-side" aria-label="Close menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <button class="new-chat" id="new-chat"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> New chat</button>
+    <p class="side-label">Chats</p>
+    <ul class="chats" id="chats"></ul>
+    <div class="side-bottom">
+      <p class="usage" id="usage"></p>
+      <button class="google" id="google" aria-haspopup="dialog"><span id="google-label">Continue with Google</span> <span class="demo-tag">demo</span></button>
+      <a class="side-link" href="/pricing.html">Pricing</a>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="open-side" aria-label="Open menu" aria-expanded="false" aria-controls="side"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <span class="top-title" id="top-title">Investor AI</span>
+      <span class="demo-tag">Working demo</span>
+      <button class="icon-btn only-mobile" id="new-chat-top" aria-label="New chat"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    </header>
+
+    <div class="scroll" id="scroll">
+      <div class="thread" id="thread"></div>
+      <footer class="legal" id="legal">
+        <p><strong>Investor AI (working title)</strong> is an information service. It summarises and quotes companies' public filings and shows the source for each answer. It does not tell you to buy, sell or hold any security, and it does not consider your personal finances or goals. It is not licensed by the Securities Commission Malaysia and is not a registered investment adviser in the United States. AI answers can be wrong: check the original filing, and speak to a licensed adviser before you invest. We are not paid by the companies we cover.</p>
+        <p class="legal-links"><a href="/pricing.html">Pricing</a> · Data: SEC EDGAR and 5 Malaysian company reports · Working demo</p>
+        <p>Not affiliated with or endorsed by the companies shown, the SEC, Bursa Malaysia or Google.</p>
+        <p><strong>Privacy:</strong> To write an answer, we send your question, the company names and up to 4 earlier messages from the chat to Anthropic, a US AI company. We look up US filings from our server, so the SEC does not see you or your question. If you tap a filing link, you go to the SEC's or the company's own website, which can see your visit. Your chats are saved in this browser, and a cookie remembers which companies you asked about and counts your questions for 30 days after your last question. Deleting chats does not clear it; clearing this site's data in your browser does. Please do not type personal or financial details.</p>
+        <button type="button" class="btn" id="delete-chats">Delete my chats</button>
+      </footer>
+    </div>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <ul class="co-pop" id="co-list" role="listbox" aria-label="Matching companies" hidden></ul>
+      <p class="co-pop co-msg" id="co-msg" role="status"></p>
+      <p class="composer-note">AI answers from company filings · Not investment advice</p>
+      <div class="box">
+        <input id="company" class="co-input" name="company" placeholder="Company" aria-label="Company: name or stock code, e.g. Apple or AAPL" maxlength="60" enterkeyhint="next" autocapitalize="words" autocorrect="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="co-list">
+        <span class="sep" aria-hidden="true"></span>
+        <textarea id="question" name="question" rows="1" maxlength="1500" placeholder="Ask a question" aria-label="Your question" enterkeyhint="enter"></textarea>
+        <button class="send" id="send" type="submit" aria-label="Send"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+      </div>
+    </form>
+  </main>
+</div>
+<dialog class="dialog" closedby="any" id="signin" aria-labelledby="signin-title">
+  <span class="pill">Demo</span>
+  <div id="signin-out">
+    <h2 id="signin-title">Demo sign-in</h2>
+    <p>On the live site, this step would use Google. This demo contacts nobody and asks for no email or password.</p>
+    <button type="button" class="btn main" id="signin-go">Continue as demo visitor</button>
+    <button type="button" class="btn" data-close>Cancel</button>
+  </div>
+  <div id="signin-in" hidden>
+    <h2 id="account-title" tabindex="-1">Demo visitor</h2>
+    <table class="facts"><tbody id="account"></tbody></table>
+    <p class="note">Signing out keeps your chats and your question count in this browser.</p>
+    <button type="button" class="btn main" data-close>Close</button>
+    <button type="button" class="btn" id="signin-end">Sign out</button>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
